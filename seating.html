@@ -23,23 +23,18 @@ html.board-focus-root{height:100%;overflow:hidden;scroll-behavior:auto}body.boar
 <style>
 
 @media screen {
- body{background:#f3f7fc;color:#1b364f}
- .header{border-color:#cfdfeb}
- .home-link{color:#115e80}
- .file-actions button,.board-actions button{border-radius:11px;border-color:#bed1e2}
- .editor,.board-panel{background:white;border-radius:17px;box-shadow:0 4px 15px #1636520b}
- .tabs{background:#eef4fb;border:0;border-radius:12px}
- .tabs button[aria-selected=true]{background:#1b608b;color:white;border-color:#124667;border-radius:12px!important}
- .student{border-radius:12px}
- .student.has-condition{box-shadow:inset 4px 0 #da821d}
- .classroom{background:#f5f9fd;border-radius:14px}
- .front{background:#154e5d;color:white;border-radius:10px}
- .seat-button{border-radius:11px;box-shadow:0 3px 0 #1a395419}
- .seat-button:hover{outline:2px solid #1975a5;outline-offset:1px}
- .action-bar{box-shadow:0 -6px 20px #253c590e}
- .primary{background:#10688d;border-color:#0f5d7d;color:#fff;border-radius:12px}
- .primary:not(:disabled):hover{background:#095475}
- .selected-seat{outline:3px solid #056598;outline-offset:2px}
+ .header,.file-status,.action-bar {border-color:#bbc9c0}
+ .action-bar {box-shadow:none;border-top:2px solid #9eb3a7}
+ .tabs button[aria-selected=true] {color:#164331;border-color:#24523f;background:#eef5ef}
+ .student.has-condition {border-left:4px solid #9b6424}
+ .front {background:#214b39;color:#fff;border-radius:3px}
+ .seat-button {border-radius:4px;box-shadow:none}
+ .seat-button.editable:hover {outline:2px solid #24523f;outline-offset:1px}
+ .seat-button.selected-seat {outline:3px solid #16503a;outline-offset:-3px}
+ .seat-button .fixed-label {font-weight:700}
+ .primary {border-radius:5px}
+ .primary:enabled:hover {background:#193d2b;color:white}
+ button:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #93520b;outline-offset:2px}
 }
 
 </style>
