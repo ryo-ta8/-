@@ -159,63 +159,42 @@ body[data-tool="progress"] .back-chip { box-shadow:none; }
   body[data-tool] :is(.panel,.seat,.group-card,.round,.tableWrap) { box-shadow:none; }
 }
 
-
 @media screen {
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) {
-    --ink:#19344b;--muted:#52687b;--line:#d9e4ed;--action:#0a7469;
-    background:#f3f8fb;
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) {
+    --line:#cdd8d1;--muted:#536259;--ink:#203129;
   }
-  body[data-tool=matches]{--action:#1a689e}
-  body[data-tool=quiz]{--action:#5c46b0}
-  body[data-tool=roulette]{--action:#a72e62}
-  body[data-tool=arithmetic]{--action:#2758b3}
-  body[data-tool=ceremony]{--action:#195372}
-  body[data-tool=group]{--action:#086f79}
-  body[data-tool=timetable]{--action:#255d9f}
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(.panel,.roulette-card,.round,.group-card,.question-card,.namecard,#editPage){
-    border-radius:17px;box-shadow:0 4px 16px #1738540a
-  }
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(.hero,.top,.topbar){border-color:var(--line)}
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(.status-pill,.summary,.pill,.count) {
-    background:color-mix(in srgb,var(--action,#24523f) 10%,white);color:var(--action,#24523f);border-radius:14px;font-weight:700
-  }
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(input,textarea,select){border-radius:10px;accent-color:var(--action,#24523f)}
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(input,textarea,select):focus{outline:3px solid var(--action,#24523f);outline-offset:2px}
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) button:not(.magnet):not(.back-chip){border-radius:12px}
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(.main-btn,.btn-main,.btn-primary,.action.primary,.btn.blue,.action.apply):not(:disabled){
-    color:white;background:var(--action,#24523f);border-color:var(--action,#24523f);box-shadow:inset 0 -3px #0002
-  }
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) button:not(:disabled):hover{filter:brightness(.96)}
-  body:is([data-tool=timetable],[data-tool=group],[data-tool=matches],[data-tool=quiz],[data-tool=arithmetic],[data-tool=roulette],[data-tool=ceremony]) :is(.result-head,.play-head,.play-foot,.panel-head,.hd){background:#f5f9fd}
-  body[data-tool=timetable] .subject{border-radius:14px;box-shadow:inset 0 -4px #10253916}
-  body[data-tool=timetable] .slot{border-radius:11px}
-  body[data-tool=timetable] .slot.filled{background:#e6f1ff;color:#134e92;border-color:#84b2ec}
-  body[data-tool=timetable] .board{border-radius:18px}
-  body[data-tool=quiz] .tab.active{color:white;background:var(--action);border-color:var(--action)}
-  body[data-tool=quiz] .question-card{border:2px solid #dedaf3}
-  body[data-tool=quiz] .question-number{background:#eae6fe;color:#493598;border-radius:10px}
-  body[data-tool=quiz] .mode-tabs{background:#e3e9f4;border-radius:15px;padding:4px}
-  body[data-tool=quiz] .tab:not(.active){color:#344c65}
-  body[data-tool=quiz] :is(.a0,.a1,.a2,.a3){box-shadow:inset 0 -5px #0002}
-  body[data-tool=roulette] .app-shell{background:transparent}
-  body[data-tool=roulette] .roulette-card{background:radial-gradient(circle,#fceaf1,white 73%)}
-  body[data-tool=roulette] #roulette{filter:drop-shadow(0 6px 7px #50274020)}
-  body[data-tool=roulette] #pointer::before{background:#922148}
-  body[data-tool=roulette] .result-preview{background:#fff0f6;border:1px solid #f5bdd6;color:#781645;border-radius:16px}
-  body[data-tool=roulette] #resultPopupContent{border-radius:22px;border-color:var(--action)}
-  body[data-tool=arithmetic] .board{border:2px solid #bcd1ed;border-radius:18px}
-  body[data-tool=arithmetic] .stat{border-radius:10px;background:#edf4ff}
-  body[data-tool=arithmetic] .status .stat{border-color:var(--action)}
-  body[data-tool=arithmetic] :is(.check:has(input:checked),.preset.selected){background:#deedff;color:#173e78;box-shadow:inset 0 0 0 2px #5387d8}
-  body[data-tool=group] .number-input.active{background:#e3f7fa;box-shadow:inset 0 0 0 2px var(--action);border-color:var(--action);color:#124d57}
-  body[data-tool=group] .group-head,body[data-tool=matches] .round-head{background:#e9f4fb;color:#1f5079}
-  body[data-tool=group] .group-card:nth-child(even) .group-head{background:#e3f6ef;color:#136558}
-  body[data-tool=group] .members .member{border-radius:12px;font-variant-numeric:tabular-nums}
-  body[data-tool=matches] .round{border-top:4px solid var(--action)}
-  body[data-tool=matches] .round:nth-child(even){border-top-color:#159582}
-  body[data-tool=matches] tbody tr:nth-child(even){background:#f0f7fc}
-  body[data-tool=ceremony] .top{background:transparent}
-  body[data-tool=ceremony] .now{background:linear-gradient(115deg,#123c58,#136a76);border-radius:17px;font-variant-numeric:tabular-nums}
-  body[data-tool=ceremony] .btn.green{background:#087259}
-  body[data-tool=ceremony] .namecard{border-radius:12px}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.hero,.topbar,.top) {border-color:#a9bbaf}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.panel,.roulette-card,.control-card,.round,.group-card,.namecard,.question-card,.tableWrap) {border-radius:5px}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.lead,.subtitle,.note,.sub) {color:#516057;line-height:1.6}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.summary,.status-pill,.count,.pill) {background:transparent;color:#304d3d;box-shadow:none;font-weight:650;font-variant-numeric:tabular-nums}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.result-head,.play-head,.play-foot,.round-head,.group-head,.hd) {background:#f1f5f2;border-color:#c6d3cb}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.main-btn,.btn-main,.btn-primary,.action.primary,.btn.blue,.btn.green):enabled:hover {background:#173d2c}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.sub-btn,.btn-sub,.btn-secondary,.key,.quick-btn,.preset,.light):enabled:hover {background:#eef4ef;border-color:#789581}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(input,textarea,select):focus-visible {outline:2px solid #18563d;outline-offset:2px}
+  body:is([data-tool=timetable],[data-tool=roulette],[data-tool=quiz],[data-tool=arithmetic],[data-tool=group],[data-tool=matches],[data-tool=ceremony]) :is(.section-title,.brand h1,.hero h1,.top h1) {letter-spacing:.01em;font-weight:750}
+  body[data-tool=timetable] .slot.filled {border:2px solid #557765;background:#eff5ef}
+  body[data-tool=timetable] .subject {border-radius:5px;box-shadow:none}
+  body[data-tool=timetable] .subject:focus-visible {outline-color:#222}
+  body[data-tool=roulette] .result-preview {border-radius:4px;border:1px solid #90a89a;background:#f2f6f2}
+  body[data-tool=roulette] .mode-button[aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
+  body[data-tool=roulette] .wheel-center {box-shadow:none}
+  body[data-tool=roulette] #resultPopupContent {border-radius:6px}
+  body[data-tool=quiz] .mode-tabs .tab {border-radius:0;box-shadow:none;font-size:1rem}
+  body[data-tool=quiz] .tab.active {background:#edf4ef;border-bottom:3px solid #24523f}
+  body[data-tool=quiz] .answer {font-weight:750;line-height:1.4}
+  body[data-tool=quiz] .answer:focus-visible {outline:3px solid #15291b;outline-offset:3px}
+  body[data-tool=quiz] .question-text {font-weight:750;line-height:1.45}
+  body[data-tool=arithmetic] .equation {font-weight:750;letter-spacing:0;font-variant-numeric:tabular-nums}
+  body[data-tool=arithmetic] .check:has(input:checked) {border-color:#31634d;background:#f0f6f2}
+  body[data-tool=arithmetic] .preset.selected {border-color:#24523f;box-shadow:inset 0 -3px #24523f}
+  body[data-tool=arithmetic] .stat .value {color:#254c39;font-variant-numeric:tabular-nums}
+  body[data-tool=group] .number-input.active {border-color:#24523f;box-shadow:inset 0 -3px #24523f;color:#193e2c}
+  body[data-tool=group] .group-title,body[data-tool=matches] .round-head {color:#1a4331;font-weight:750}
+  body[data-tool=group] .members .member {border-radius:4px;font-weight:650;font-variant-numeric:tabular-nums}
+  body[data-tool=matches] .round {border-top:2px solid #45715a}
+  body[data-tool=matches] tbody tr:nth-child(even) {background:#f3f7f4}
+  body[data-tool=matches] .team-index {color:#24523f;background:#f1f5f2;border-radius:4px}
+  body[data-tool=ceremony] .now {border-radius:5px;background:#214d3b}
+  body[data-tool=ceremony] :is(.elapsed,.tm,.dur) {font-variant-numeric:tabular-nums}
+  body[data-tool=ceremony] .btn.red {background:#a0322b}
 }
