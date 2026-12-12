@@ -20,6 +20,29 @@ html.board-focus-root{height:100%;overflow:hidden;scroll-behavior:auto}body.boar
 
 .seat-button.vacant-seat,.seat-button.vacant-seat.readonly:hover{background:#eef1ee;border:1px dashed #a4ada6;color:#69746c}.vacant-seat .person-label{white-space:nowrap;overflow-wrap:normal}#editVacancies[aria-pressed=true]{background:#eaf2ed;border-color:#24523f}.help.danger{color:#a43230}
 </style>
+<style>
+
+@media screen {
+ body{background:#f3f7fc;color:#1b364f}
+ .header{border-color:#cfdfeb}
+ .home-link{color:#115e80}
+ .file-actions button,.board-actions button{border-radius:11px;border-color:#bed1e2}
+ .editor,.board-panel{background:white;border-radius:17px;box-shadow:0 4px 15px #1636520b}
+ .tabs{background:#eef4fb;border:0;border-radius:12px}
+ .tabs button[aria-selected=true]{background:#1b608b;color:white;border-color:#124667;border-radius:12px!important}
+ .student{border-radius:12px}
+ .student.has-condition{box-shadow:inset 4px 0 #da821d}
+ .classroom{background:#f5f9fd;border-radius:14px}
+ .front{background:#154e5d;color:white;border-radius:10px}
+ .seat-button{border-radius:11px;box-shadow:0 3px 0 #1a395419}
+ .seat-button:hover{outline:2px solid #1975a5;outline-offset:1px}
+ .action-bar{box-shadow:0 -6px 20px #253c590e}
+ .primary{background:#10688d;border-color:#0f5d7d;color:#fff;border-radius:12px}
+ .primary:not(:disabled):hover{background:#095475}
+ .selected-seat{outline:3px solid #056598;outline-offset:2px}
+}
+
+</style>
 </head>
 <body>
 <main class="app">
