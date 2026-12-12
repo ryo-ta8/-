@@ -59,21 +59,21 @@
   </style>
 <style>
 
-:root{--blue:#076b81;--ink:#143449;--muted:#486477}
-body{background:linear-gradient(160deg,#e0f3f9,#f3f8fc 55%,#e4f5ef)}
-.time:not(.urgent,.done){color:#084e68}
-.time{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
-.track{height:10px;background:#cedfe6}
-.progress{background:linear-gradient(90deg,#086b83,#129780)}
-.display:has(.urgent) .progress{background:#ca5320}
-.start{box-shadow:0 4px 0 #074955}
-.start:not(.alarm):hover{background:#07586a}
-.start.alarm{box-shadow:0 4px 0 #8e203c}
-.control:active{transform:translateY(3px);box-shadow:none}
-.wheel-frame::before{background:#ddf5f4;border:2px solid #198a8e}
-.wheel-labels{font-weight:700;color:#165968}
-.utility,.reset{box-shadow:0 2px 5px #1534460d}
-button:focus-visible,[tabindex]:focus-visible{outline-color:#0a697e}
+:root {--ink:#203229;--muted:#506258;--blue:#24523f;--line:#b3c5bb}
+body {background:white}
+.time:not(.urgent,.done) {color:#184534}
+.time {letter-spacing:-.035em}
+.track {height:9px;background:#e0e7e1}
+.progress {background:#24523f}
+.display:has(.urgent) .progress {background:#b75214}
+.start,.reset,.add,.utility {border-radius:6px;box-shadow:none}
+.start:not(.alarm):hover {background:#183c2c}
+.reset:hover,.utility:hover {background:#f0f5f1}
+.wheel-frame::before {background:#e9f3ec;border:1px solid #678c78;border-radius:4px}
+.wheel-value.selected {color:#174834}
+.wheel-labels,.add {color:#24523f;font-weight:700}
+.utility {font-size:14px;color:#415348}
+button:focus-visible,[tabindex]:focus-visible {outline:3px solid #93520b;outline-offset:3px}
 
 </style>
 </head>
