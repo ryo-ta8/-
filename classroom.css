@@ -198,3 +198,32 @@ body[data-tool="progress"] .back-chip { box-shadow:none; }
   body[data-tool=ceremony] :is(.elapsed,.tm,.dur) {font-variant-numeric:tabular-nums}
   body[data-tool=ceremony] .btn.red {background:#a0322b}
 }
+
+@media screen {
+  body[data-tool=quiz] .mark {background:#0003;color:white}
+  body[data-tool=quiz] .subtitle,body[data-tool=roulette] .subtitle,
+  body[data-tool=matches] .lead,body[data-tool=group] .subtitle,
+  body:is([data-tool=matches],[data-tool=group]) .empty-mark {display:none}
+  body[data-tool=roulette] #currentResult {font-size:clamp(1.125rem,2.25vw,1.75rem);line-height:1.4;overflow-wrap:anywhere}
+  body[data-tool=roulette] .result-preview {min-height:100px;padding:14px}
+  body[data-tool=ceremony]:has(#setup.on) .top>.toggle {display:none}
+  body[data-tool=ceremony] .toggle {border-radius:4px}
+  body[data-tool=ceremony] .hd h2 {margin:0}
+  body[data-tool=arithmetic] .board-top .badge {border:0;background:transparent;padding:0;color:#3d5146;font-size:14px;font-weight:600}
+  body[data-tool=arithmetic] .badge-row .badge:first-child {display:none}
+  body[data-tool=arithmetic] .hero p {font-weight:500;color:#45574d}
+  body[data-tool=arithmetic] .badge-row {gap:1rem}
+  body[data-tool=arithmetic]:not(.pseudo-fullscreen) .panel>.btn-full {order:-1}
+  body:is([data-tool=group],[data-tool=matches]) .controls {overflow:visible}
+  body:is([data-tool=group],[data-tool=matches]) .controls .section:has(#generateBtn) {
+    position:sticky;bottom:0;z-index:3;background:#fff;padding:10px 0;border-top:1px solid #adc1b5
+  }
+  body:is([data-tool=group],[data-tool=matches]) .controls :is(input,select) {scroll-margin-bottom:160px}
+  body[data-tool=timetable] .preview .slot:not(.filled) {color:#55615c}
+  body[data-tool=timetable] .subject {color:#fff;background:color-mix(in srgb,var(--c2) 86%,#15281f)}
+}
+@media screen and (min-width:901px) and (max-height:850px) {
+  body[data-tool=arithmetic]:not(.pseudo-fullscreen) .board {min-height:310px;padding:14px}
+  body[data-tool=arithmetic]:not(.pseudo-fullscreen) .stage {align-content:start;gap:10px}
+  body[data-tool=arithmetic]:not(.pseudo-fullscreen) .stat {padding-block:8px}
+}
