@@ -44,7 +44,7 @@ body[data-tool="timetable"] .board-controls { flex-wrap:wrap; gap:4px; max-width
 body[data-tool="timetable"] .board-controls button { display:block; min-width:44px; min-height:44px; max-width:100%; padding:6px clamp(6px,1.5vw,24px); font-size:clamp(.875rem,1.7vw,1.3125rem); line-height:1.25; overflow-wrap:anywhere; }
 body[data-tool="timetable"] .cards {
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:repeat(6,minmax(var(--row-min-height,1.5rem),1fr));
+  grid-template-rows:repeat(6,minmax(max(44px,var(--row-min-height,1.5rem)),1fr));
   gap:clamp(2px,.8vh,9px); min-width:0; min-height:0;
   overflow:auto; overscroll-behavior:contain;
 }
@@ -69,6 +69,45 @@ body[data-tool="timetable"] .empty-board { grid-row:1/-1; min-width:0; text-alig
   body[data-tool="timetable"] .board-head>div:first-child { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; }
 }
 </style>
+<style>
+body[data-tool="timetable"] button.card {
+  width:100%; padding:0; color:inherit; font:inherit;
+  --stamp-space:clamp(2.25rem,min(17vw,14dvh),9rem);
+}
+body[data-tool="timetable"] button.card:focus-visible { outline-offset:-4px; }
+body[data-tool="timetable"] .card .name {
+  align-self:stretch;
+  padding-inline:var(--stamp-space);
+}
+.completion-mark {
+  position:absolute; left:0; width:var(--stamp-space); height:96%;
+  top:2%; visibility:hidden; pointer-events:none;
+}
+.card[aria-pressed="true"] .completion-mark { visibility:visible; }
+@media(prefers-reduced-motion:no-preference) {
+  .card[aria-pressed="true"] .completion-mark { animation:stamp .2s ease-out; }
+  @keyframes stamp { from { opacity:0; transform:scale(1.28) rotate(-12deg); } }
+}
+.completion-mark svg { width: 100%; height: 100%; display: block; }
+.stamp-picker { margin: 1rem 0; min-width: 0; container-type: inline-size; }
+.stamp-picker h3 { font-size: 1rem; line-height: 1.5; font-weight: 750; margin: 0 0 .5rem; }
+.stamp-options { display: grid; gap: .4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (min-width: 40rem) { .stamp-options { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@container (max-width: 17rem) { .stamp-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stamp-options button {
+  cursor: pointer; min-width: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .2rem; padding: .4rem 0;
+  border: 1px solid #bccfc4; border-radius: 6px; background: white; color: #253f33;
+  font-size: .875rem; line-height: 1.4; font-weight: 650; touch-action: manipulation;
+}
+.stamp-options button:hover { background: #f2f8f4; }
+.stamp-options button[aria-pressed="true"] {
+  background: #e4f4e9; color: #153f2e; border-color: #1e5b41; outline: 2px solid #1e5b41; outline-offset: -2px;
+}
+.stamp-options button:focus-visible { outline: 3px solid #2068ac; outline-offset: 1px; }
+.stamp-options svg, .stamp-options img { display: block; width: 2.1rem; height: 2.1rem; }
+.stamp-picker p { margin: .55rem 0 0; color: #52675a; font-size: .875rem; line-height: 1.55; }
+</style>
 </head>
 <body data-tool="timetable">
 <main class="app">
@@ -77,6 +116,11 @@ body[data-tool="timetable"] .empty-board { grid-row:1/-1; min-width:0; text-alig
   <section class="subjects panel" id="subjects" aria-label="教科を選ぶ"></section>
   <div class="custom"><input id="customName" maxlength="8" placeholder="その他の教科・行事" aria-label="その他の教科・行事"><button id="addCustom" type="button">追加</button></div>
   <div class="actions"><button class="action" id="undo" type="button">1つ戻す</button><button class="action" id="clear" type="button">全部消す</button><button class="action primary" id="show" type="button">時間割を表示</button></div>
+  <section class="stamp-picker" aria-labelledby="stampTitle">
+    <h3 id="stampTitle">おわったよマーク</h3>
+    <div class="stamp-options" id="stampOptions"></div>
+    <p>時間割を表示して、終わった授業をタップ。もう一度タップするとマークが消えます。</p>
+  </section>
 </main>
 <section class="board" id="board" aria-label="今日の時間割 提示画面">
   <header class="board-head"><div><h2 class="board-title">今日の時間割</h2><div class="date" id="date"></div></div><div class="board-controls"><button class="fullscreen-btn" id="fullscreen" type="button">全画面</button><button class="back-btn" id="edit" type="button">← 入力に戻る</button></div></header>
@@ -94,7 +138,104 @@ function textSafe(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;
 function colors(name){return subjectData.find(x=>x[0]===name)?.slice(1)||["#59677c","#384558"]}
 function add(name){name=name.trim();if(!name||schedule.length>=6)return;schedule.push(name);render();if(schedule.length===6)openBoard()}
 function render(){preview.innerHTML="";for(let i=0;i<6;i++){const el=document.createElement("div");el.className="slot"+(schedule[i]?" filled":"");el.innerHTML=`<div><small>${i+1}時間目</small>${textSafe(schedule[i]||"未入力")}</div>`;preview.append(el)}$("count").textContent=`${schedule.length} / 6`;$("undo").disabled=!schedule.length;$("clear").disabled=!schedule.length}
-function openBoard(){cards.innerHTML="";if(!schedule.length){cards.innerHTML='<div class="empty-board">時間割がまだありません</div>'}schedule.forEach((name,i)=>{const [c1,c2]=colors(name);const card=document.createElement("article");card.className="card";card.style.setProperty("--c1",c1);card.style.setProperty("--c2",c2);card.innerHTML=`<div class="period">${i+1}</div><div class="name"><span class="card-icon">${icons[name]||"✦"}</span><span>${textSafe(name)}</span></div>`;cards.append(card)});$("date").textContent=new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"long"}).format(new Date());board.classList.add("show");document.body.style.overflow="hidden"}
+const markChoices = [
+  { id: "flower", label: "花丸", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#df502e" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M39 16 C37 1 57 -1 62 16 C73 4 89 16 81 31 C98 28 103 49 88 55 C103 65 90 83 76 77 C79 94 60 100 52 86 C44 102 24 95 27 79 C11 87 1 68 13 58 C-3 54 1 33 18 34 C8 21 25 7 39 16Z"/>
+  <path d="M49 50 C48 46 56 46 56 52 C56 61 41 62 39 52 C36 37 56 32 64 44 C74 60 55 76 39 67 C20 57 26 31 44 26 C68 19 87 45 76 67 C65 89 30 88 19 64 C7 38 30 10 55 15 C74 18 88 34 86 55 C85 66 78 76 67 82"/>
+</svg>` },
+  { id: "dot", label: "赤丸", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#df352d" d="M50 19C90 16 93 79 52 81C11 85 6 21 50 19Z"/>
+</svg>` },
+  { id: "circle", label: "まる", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path stroke="#df352d" stroke-width="7" d="M70 18C50 3 21 16 13 39C4 66 23 90 50 89C79 89 95 61 86 35C81 21 68 13 52 12"/>
+</svg>` },
+  { id: "smile", label: "にこにこ", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ffdf68" stroke="#da851a" stroke-width="4" d="M48 7C103 4 110 91 53 93C-4 96 -8 10 48 7Z"/>
+  <path stroke="#663c23" stroke-width="5.5" d="M24 44Q31 28 39 43M60 42Q67 27 75 42M32 60C42 78 63 77 70 58"/>
+  <path stroke="#f58a54" stroke-width="7" d="M20 55L26 54M75 53L81 52"/>
+</svg>` },
+  { id: "star", label: "星", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#ffda41" stroke="#d8860b" stroke-width="4.5" d="M48 9Q51 3 55 12L66 35L90 38Q98 39 91 46L73 63L77 87Q78 94 70 90L49 78L25 90Q20 92 21 84L26 61L8 43Q3 37 12 36L36 33Z"/>
+  <path stroke="#fff6ab" stroke-width="5" d="M42 41L50 24"/>
+</svg>` },
+  { id: "check", label: "チェック", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path stroke="#158655" stroke-width="13" d="M12 51Q26 61 39 80Q57 49 88 19"/>
+</svg>` },
+  { id: "good", label: "グッド", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke-width="4.5" stroke="#71431f">
+  <path d="M27 46C46 29 43 25 47 12C50 3 61 8 62 19Q63 25 58 37L80 36C93 36 94 48 87 52Q95 60 84 65Q90 73 79 77Q81 87 67 88Q47 90 28 83Z" fill="#ffda78"/>
+  <path d="M87 52L76 52M84 65L75 65M79 77L73 77"/>
+  <path fill="#5ba8dc" stroke="#265688" d="M10 43L30 42L31 88L10 89Z"/></g>
+  <circle fill="#fff" cx="20" cy="78" r="3.5"/>
+</svg>` },
+  { id: "sakura", label: "桜", icon: `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#ffb9cc" stroke="#e45482" stroke-width="3.2">
+    <path transform="rotate(0 50 51)" d="M50 55C38 47 24 22 43 6L50 14L57 6C76 20 65 45 50 55Z"/>
+    <path transform="rotate(72 50 51)" d="M50 55C38 47 24 22 43 6L50 14L57 6C76 20 65 45 50 55Z"/>
+    <path transform="rotate(144 50 51)" d="M50 55C38 47 24 22 43 6L50 14L57 6C76 20 65 45 50 55Z"/>
+    <path transform="rotate(216 50 51)" d="M50 55C38 47 24 22 43 6L50 14L57 6C76 20 65 45 50 55Z"/>
+    <path transform="rotate(288 50 51)" d="M50 55C38 47 24 22 43 6L50 14L57 6C76 20 65 45 50 55Z"/>
+  </g><circle cx="50" cy="51" r="11" fill="#fff0ac" stroke="#e45482" stroke-width="3"/><circle cx="50" cy="51" r="4" fill="#ed9062"/>
+</svg>` }
+];
+const markKey = "timetable.completionMark.v1";
+let mark = markChoices[0];
+try {
+  const savedMark = localStorage.getItem(markKey);
+  mark = markChoices.find(choice => choice.id === savedMark) || mark;
+} catch {}
+const markButtons = markChoices.map(choice => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.innerHTML = choice.icon + choice.label;
+  button.setAttribute("aria-pressed", String(choice === mark));
+  button.addEventListener("click", () => {
+    mark = choice;
+    markButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    try { localStorage.setItem(markKey, mark.id); } catch {}
+  });
+  $("stampOptions").append(button);
+  return button;
+});
+const completed = new Set();
+let boardDate = new Date().toDateString();
+function refreshDate() {
+  const now = new Date();
+  if (boardDate !== now.toDateString()) {
+    boardDate = now.toDateString();
+    completed.clear();
+    cards.querySelectorAll(".card").forEach(card => card.setAttribute("aria-pressed", "false"));
+  }
+  $("date").textContent = new Intl.DateTimeFormat("ja-JP",{month:"long",day:"numeric",weekday:"long"}).format(now);
+}
+document.addEventListener("visibilitychange", refreshDate);
+setInterval(() => { if (boardDate !== new Date().toDateString()) refreshDate(); }, 30000);
+function openBoard() {
+  refreshDate();
+  cards.innerHTML = "";
+  if (!schedule.length) cards.innerHTML = '<div class="empty-board">時間割がまだありません</div>';
+  schedule.forEach((name,i) => {
+    const [c1,c2] = colors(name);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.style.setProperty("--c1",c1);
+    card.style.setProperty("--c2",c2);
+    card.setAttribute("aria-label", `${i+1}時間目 ${name}の完了マーク（${mark.label}）`);
+    card.setAttribute("aria-pressed", String(completed.has(i)));
+    card.innerHTML = `<span class="period">${i+1}</span><span class="name">
+      <span class="completion-mark" aria-hidden="true">${mark.icon}</span>
+      <span>${textSafe(name)}</span></span>`;
+    card.addEventListener("click", () => {
+      refreshDate();
+      if (!completed.delete(i)) completed.add(i);
+      card.setAttribute("aria-pressed", String(completed.has(i)));
+    });
+    cards.append(card);
+  });
+  board.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
 // Fit to the actual row size, including the header, safe areas and text enlargement.
 // Keep a readable minimum; when it cannot fit, scroll the list instead of clipping text.
 let boardFitFrame=0;
@@ -136,7 +277,7 @@ async function requestFullscreen(){try{if(!document.fullscreenElement&&document.
 function closeBoard(){board.classList.remove("show");document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 subjectData.forEach(([name,c1,c2])=>{const b=document.createElement("button");b.type="button";b.className="subject";b.innerHTML=`<span class="subject-icon">${icons[name]}</span><span>${name}</span>`;b.style.setProperty("--c1",c1);b.style.setProperty("--c2",c2);b.addEventListener("click",()=>{if(name==="その他"){document.querySelector(".custom").classList.add("show");$("customName").focus();$("customName").scrollIntoView({behavior:"smooth",block:"center"})}else add(name)});subjects.append(b)});
 $("addCustom").addEventListener("click",()=>{const value=$("customName").value.trim();if(!value)return;add(value);$("customName").value="";document.querySelector(".custom").classList.remove("show")});$("customName").addEventListener("keydown",e=>{if(e.key==="Enter")$("addCustom").click()});
-$("undo").addEventListener("click",()=>{schedule.pop();render()});$("clear").addEventListener("click",()=>{if(schedule.length&&!confirm("入力した時間割をすべて消しますか？"))return;schedule.length=0;render()});$("show").addEventListener("click",openBoard);$("edit").addEventListener("click",closeBoard);$("fullscreen").addEventListener("click",requestFullscreen);render();
+$("undo").addEventListener("click",()=>{schedule.pop();completed.delete(schedule.length);render()});$("clear").addEventListener("click",()=>{if(schedule.length&&!confirm("入力した時間割をすべて消しますか？"))return;schedule.length=0;completed.clear();render()});$("show").addEventListener("click",openBoard);$("edit").addEventListener("click",closeBoard);$("fullscreen").addEventListener("click",requestFullscreen);render();
 </script>
 </body>
 </html>
